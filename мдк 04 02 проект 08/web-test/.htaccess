@@ -1,0 +1,7 @@
+# Включить mod_rewrite
+RewriteEngine On
+
+# Перенаправлять все запросы на index.php (если нужно ЧПУ)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

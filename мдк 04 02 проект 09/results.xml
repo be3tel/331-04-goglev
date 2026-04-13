@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests" tests="50" assertions="69" errors="0" warnings="0" failures="0" skipped="1" time="2.454505">
+    <testsuite name="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" tests="10" assertions="12" errors="0" warnings="0" failures="0" skipped="1" time="0.841790">
+      <testcase name="testSuccessfulLogin" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="23" assertions="2" time="0.125767"/>
+      <testcase name="testWrongPassword" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="31" assertions="2" time="0.118379"/>
+      <testcase name="testNonExistentUser" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="39" assertions="2" time="0.061401"/>
+      <testcase name="testEmptyPhone" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="47" assertions="1" time="0.059245"/>
+      <testcase name="testEmptyPassword" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="54" assertions="1" time="0.061048"/>
+      <testcase name="testPhoneWithSpecialChars" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="61" assertions="1" time="0.060061"/>
+      <testcase name="testPhoneCaseInsensitive" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="68" assertions="1" time="0.059342"/>
+      <testcase name="testLoginAfterPasswordReset" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="75" assertions="1" time="0.176574"/>
+      <testcase name="testSqlInjectionAttempt" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="86" assertions="1" time="0.059574"/>
+      <testcase name="testLoginWithDifferentPhoneFormat" class="LoginTest" classname="LoginTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\LoginTest.php" line="93" assertions="0" time="0.060399">
+        <skipped/>
+      </testcase>
+    </testsuite>
+    <testsuite name="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" tests="15" assertions="25" errors="0" warnings="0" failures="0" skipped="0" time="1.136402">
+      <testcase name="testRequestResetForExistingUser" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="25" assertions="3" time="0.062375"/>
+      <testcase name="testRequestResetForNonExistingUser" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="34" assertions="2" time="0.063073"/>
+      <testcase name="testResetPasswordWithValidCode" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="42" assertions="2" time="0.174331"/>
+      <testcase name="testResetWithWrongCode" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="54" assertions="2" time="0.060636"/>
+      <testcase name="testResetWithExpiredCode" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="62" assertions="2" time="0.059829"/>
+      <testcase name="testResetWithWeakNewPassword" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="71" assertions="2" time="0.059466"/>
+      <testcase name="testResetWithSameAsOldPassword" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="81" assertions="1" time="0.118899"/>
+      <testcase name="testMultipleResetRequests" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="90" assertions="1" time="0.061981"/>
+      <testcase name="testResetAfterAlreadyReset" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="100" assertions="2" time="0.117005"/>
+      <testcase name="testResetWithInvalidPhoneFormat" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="111" assertions="1" time="0.059046"/>
+      <testcase name="testResetCodeGenerationUniqueness" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="118" assertions="1" time="0.060808"/>
+      <testcase name="testResetCodeExpirationTime" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="132" assertions="2" time="0.059820"/>
+      <testcase name="testResetWithEmptyCode" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="144" assertions="1" time="0.058932"/>
+      <testcase name="testResetWithNullCode" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="151" assertions="1" time="0.061119"/>
+      <testcase name="testResetWithoutRequest" class="PasswordResetTest" classname="PasswordResetTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\PasswordResetTest.php" line="158" assertions="2" time="0.059082"/>
+    </testsuite>
+    <testsuite name="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" tests="15" assertions="21" errors="0" warnings="0" failures="0" skipped="0" time="0.476022">
+      <testcase name="testSuccessfulRegistration" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="22" assertions="2" time="0.059336"/>
+      <testcase name="testRegistrationDuplicatePhone" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="30" assertions="2" time="0.059318"/>
+      <testcase name="testRegistrationInvalidPhone" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="39" assertions="2" time="0.000116"/>
+      <testcase name="testRegistrationWeakPassword" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="47" assertions="2" time="0.000048"/>
+      <testcase name="testPasswordIsHashed" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="55" assertions="2" time="0.117193"/>
+      <testcase name="testInternationalPhone" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="66" assertions="1" time="0.059963"/>
+      <testcase name="testPhoneStartingWith7" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="73" assertions="1" time="0.059288"/>
+      <testcase name="testEmptyPhone" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="80" assertions="1" time="0.000095"/>
+      <testcase name="testEmptyPassword" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="87" assertions="1" time="0.000040"/>
+      <testcase name="testVeryLongPhone" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="94" assertions="1" time="0.000061"/>
+      <testcase name="testVeryLongPassword" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="102" assertions="1" time="0.059096"/>
+      <testcase name="testSpecialCharsInPassword" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="110" assertions="1" time="0.061244"/>
+      <testcase name="testPhoneWithSpaces" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="117" assertions="1" time="0.000100"/>
+      <testcase name="testPhoneWithDashes" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="124" assertions="1" time="0.000067"/>
+      <testcase name="testPasswordOnlyDigits" class="RegistrationTest" classname="RegistrationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\RegistrationTest.php" line="131" assertions="2" time="0.000059"/>
+    </testsuite>
+    <testsuite name="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" tests="10" assertions="11" errors="0" warnings="0" failures="0" skipped="0" time="0.000291">
+      <testcase name="testValidPhoneWithPlus7" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="7" assertions="1" time="0.000037"/>
+      <testcase name="testValidPhoneWith8" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="13" assertions="1" time="0.000029"/>
+      <testcase name="testValidPhoneWithoutPrefix" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="19" assertions="1" time="0.000028"/>
+      <testcase name="testInvalidPhoneTooShort" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="25" assertions="1" time="0.000031"/>
+      <testcase name="testInvalidPhoneWithLetters" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="31" assertions="1" time="0.000028"/>
+      <testcase name="testValidPassword" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="37" assertions="1" time="0.000028"/>
+      <testcase name="testInvalidPasswordTooShort" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="43" assertions="1" time="0.000026"/>
+      <testcase name="testInvalidPasswordOnlyDigits" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="49" assertions="1" time="0.000026"/>
+      <testcase name="testInvalidPasswordOnlyLetters" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="55" assertions="1" time="0.000028"/>
+      <testcase name="testPasswordBoundaryLength" class="ValidationTest" classname="ValidationTest" file="C:\Users\HP\Desktop\мдк_04_02_проект_09\tests\ValidationTest.php" line="61" assertions="2" time="0.000029"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

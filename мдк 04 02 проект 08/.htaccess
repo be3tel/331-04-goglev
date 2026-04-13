@@ -1,0 +1,26 @@
+# Включение mod_rewrite
+RewriteEngine On
+
+# Запрет доступа к папкам
+Options -Indexes
+
+# Защита от доступа к системным файлам
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(sql|db|log|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Перенаправление на index.php для clean URLs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
+# Заголовки безопасности
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"

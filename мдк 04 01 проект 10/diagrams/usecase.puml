@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+actor "Пассажир" as Passenger
+actor "Кассир" as Cashier
+actor "Администратор вокзала" as Admin
+
+rectangle "Мобильное приложение автовокзала" {
+  (Просмотр расписания) as ViewSchedule
+  (Поиск рейсов) as SearchFlights
+  (Покупка билета) as BuyTicket
+  (Возврат билета) as ReturnTicket
+  (Электронный билет) as ETicket
+  (Уведомления о рейсах) as Notifications
+  (Просмотр плана вокзала) as ViewMap
+  (Управление рейсами) as ManageFlights
+  (Формирование отчетов) as GenerateReports
+  (Управление пользователями) as ManageUsers
+}
+
+Passenger --> ViewSchedule
+Passenger --> SearchFlights
+Passenger --> BuyTicket
+Passenger --> ReturnTicket
+Passenger --> ETicket
+Passenger --> Notifications
+Passenger --> ViewMap
+
+Cashier --> BuyTicket
+Cashier --> ReturnTicket
+Cashier --> ManageFlights
+
+Admin --> ManageFlights
+Admin --> GenerateReports
+Admin --> ManageUsers
+
+(BuyTicket) .> (ETicket) : includes
+(SearchFlights) .> (ViewSchedule) : extends
+@enduml

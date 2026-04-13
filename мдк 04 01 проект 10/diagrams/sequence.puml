@@ -1,0 +1,39 @@
+@startuml
+actor Пассажир as Passenger
+participant "Мобильное приложение" as App
+participant "Сервер API" as API
+participant "Сервис бронирования" as BookingService
+participant "Платежный шлюз" as PaymentGateway
+participant "База данных" as DB
+
+Passenger -> App: Поиск рейса (Москва-СПб, дата)
+App -> API: GET /flights?from=Moscow&to=SPb&date=...
+API -> BookingService: findAvailableFlights()
+BookingService -> DB: SELECT * FROM flights WHERE...
+DB --> BookingService: Список рейсов
+BookingService --> API: JSON с рейсами
+API --> App: Отображение результатов
+App --> Passenger: Показаны доступные рейсы
+
+Passenger -> App: Выбор рейса и места
+App -> API: POST /tickets/book
+API -> BookingService: reserveSeat(flightId, seat)
+BookingService -> DB: UPDATE flights SET seats=seats-1
+BookingService -> DB: INSERT INTO tickets(...)
+DB --> BookingService: Успешно
+BookingService -> PaymentGateway: createPayment(amount)
+PaymentGateway --> BookingService: paymentId
+BookingService --> API: Бронирование подтверждено
+API --> App: Запрос на оплату
+App --> Passenger: Переход к оплате
+
+Passenger -> App: Подтверждение оплаты
+App -> PaymentGateway: processPayment(paymentId)
+PaymentGateway --> App: Оплата успешна
+App -> API: PATCH /tickets/confirm
+API -> DB: UPDATE tickets SET status='paid'
+DB --> API: OK
+API -> BookingService: sendConfirmation()
+BookingService -> App: push-уведомление
+App --> Passenger: "Билет куплен! QR-код отправлен"
+@enduml

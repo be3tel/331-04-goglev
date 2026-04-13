@@ -1,0 +1,37 @@
+@startuml
+package "Мобильное приложение автовокзала" {
+  [Мобильное приложение] as MobileApp
+  [Веб-API] as WebAPI
+  [Сервис расписания] as ScheduleService
+  [Сервис бронирования] as BookingService
+  [Платежный модуль] as PaymentModule
+  [Сервис уведомлений] as NotificationService
+  [База данных] as DB
+  [Внешние системы] as External
+}
+
+MobileApp -> WebAPI : REST/JSON
+WebAPI --> ScheduleService : gRPC
+WebAPI --> BookingService : gRPC
+WebAPI --> PaymentModule : HTTPS
+WebAPI --> NotificationService : WebSocket
+
+ScheduleService --> DB : JDBC
+BookingService --> DB : JDBC
+PaymentModule --> External : API банка
+NotificationService --> External : SMS/Push сервисы
+
+note right of MobileApp
+  Платформы:
+  - iOS
+  - Android
+end note
+
+note bottom of DB
+  Основные таблицы:
+  - Пользователи
+  - Рейсы
+  - Билеты
+  - Платежи
+end note
+@enduml

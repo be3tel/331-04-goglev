@@ -1,0 +1,14 @@
+{
+  "name": "phone-auth-portfolio",
+  "version": "1.0.0",
+  "description": "Система аутентификации по номеру телефона с портфолио",
+  "main": "backend/index.php",
+  "scripts": {
+    "start": "php -S localhost:8000 -t backend/",
+    "test": "echo \"Тесты не настроены\""
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "author": "",
+  "license": "ISC"
+}

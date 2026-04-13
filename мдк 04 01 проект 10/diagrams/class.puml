@@ -1,0 +1,75 @@
+@startuml
+class User {
+  -id: int
+  -phone: String
+  -email: String
+  -passwordHash: String
+  +register()
+  +login()
+  +logout()
+}
+
+class Passenger {
+  -passengerId: String
+  -tickets: List<Ticket>
+  +searchFlight()
+  +buyTicket()
+  +returnTicket()
+}
+
+class Cashier {
+  -employeeId: String
+  -shift: String
+  +sellTicket()
+  +cancelTicket()
+  +checkFlight()
+}
+
+class BusFlight {
+  -flightNumber: String
+  -departureTime: DateTime
+  -arrivalTime: DateTime
+  -route: String
+  -busNumber: String
+  -availableSeats: int
+  -price: decimal
+  +getFlightInfo()
+  +updateSeats()
+}
+
+class Ticket {
+  -ticketId: String
+  -purchaseDate: DateTime
+  -status: String
+  -seatNumber: int
+  -passenger: Passenger
+  -flight: BusFlight
+  +validate()
+  +cancel()
+}
+
+class Payment {
+  -paymentId: String
+  -amount: decimal
+  -method: String
+  -status: String
+  +processPayment()
+  +refund()
+}
+
+class Notification {
+  -notificationId: int
+  -type: String
+  -message: String
+  -sendTime: DateTime
+  +sendSMS()
+  +sendPush()
+}
+
+User <|-- Passenger
+User <|-- Cashier
+Passenger "1" -- "*" Ticket : имеет >
+Ticket "1" -- "1" BusFlight : относится к >
+Payment "1" -- "1" Ticket : оплачивает >
+Notification "1" -- "*" Passenger : отправляет >
+@enduml
